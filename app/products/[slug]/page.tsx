@@ -128,7 +128,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           <SplitReveal as="h2" id="related-title" className="font-display text-huge">
             Keep climbing.
           </SplitReveal>
-          <Reveal as="ul" stagger={0.08} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal as="ul" stagger={0.08} className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {related.map((p) => (
               <li key={p.handle} className="flex">
                 <ProductCard product={p} />

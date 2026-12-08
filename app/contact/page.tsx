@@ -37,12 +37,12 @@ export default function ContactPage() {
           <SplitReveal as="h1" type="chars" immediate className="mt-6 font-display text-giant">
             Say hello
           </SplitReveal>
-          <div className="mt-14 grid gap-16 lg:grid-cols-[1.4fr_1fr]">
+          <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-16 lg:grid-cols-[1.4fr_1fr]">
             <ContactForm />
             <aside className="space-y-10">
               <div>
                 <h2 className="text-xs font-bold uppercase tracking-[0.25em]">Email</h2>
-                <p className="mt-2 font-display text-4xl">{site.email}</p>
+                <p className="mt-2 break-words font-display text-3xl sm:text-4xl">{site.email}</p>
                 <p className="mt-1 text-sm opacity-80">Demo address for a fictional brand.</p>
               </div>
               <div>

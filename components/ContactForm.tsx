@@ -48,7 +48,7 @@ export function ContactForm() {
   });
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
       <div>
         <label htmlFor={`${uid}-name`} className="text-xs font-bold uppercase tracking-[0.2em]">Name</label>
         <input {...a11y("name")} autoComplete="name" className={input} />

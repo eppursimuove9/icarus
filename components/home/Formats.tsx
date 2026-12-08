@@ -132,7 +132,7 @@ export function Formats() {
 
   return (
     <section ref={root} aria-labelledby="formats-title" className="relative overflow-hidden bg-theme-bg text-theme-fg md:h-svh">
-      <div ref={track} className="flex h-full flex-col gap-10 px-4 py-20 md:w-max md:flex-row md:items-center md:gap-6 md:px-8 md:py-0">
+      <div ref={track} className="flex h-full flex-col gap-8 px-4 pb-20 pt-6 md:w-max md:flex-row md:items-center md:gap-6 md:px-8 md:py-0">
         <div className="shrink-0 md:w-[34vw] md:pr-10">
           <p className="text-xs font-bold uppercase tracking-[0.25em]">Formats &amp; packs</p>
           <SplitReveal as="h2" id="formats-title" className="mt-4 font-display text-huge">
@@ -144,11 +144,11 @@ export function Formats() {
         </div>
         <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 md:mx-0 md:overflow-visible md:px-0" aria-label="Formats and packs">
           {cards.map((c) => (
-            <li key={c.title} className="w-[78vw] shrink-0 snap-center sm:w-[44vw] md:w-[26vw] md:min-w-[320px]">
+            <li key={c.title} className="w-[72vw] shrink-0 snap-center sm:w-[44vw] md:w-[26vw] md:min-w-[320px]">
               <TransitionLink
                 href={c.href}
                 data-cursor="Shop"
-                className="group flex h-[34rem] flex-col justify-between overflow-hidden rounded-[2rem] p-7 md:h-[70svh]"
+                className="group flex h-[28rem] flex-col justify-between overflow-hidden rounded-[2rem] p-6 md:h-[70svh] md:p-7"
                 style={{ background: c.bg, color: c.fg }}
               >
                 <div className="flex items-start justify-between text-xs font-bold uppercase tracking-[0.2em]">
@@ -159,7 +159,7 @@ export function Formats() {
                   {c.art}
                 </div>
                 <div>
-                  <h3 className="font-display text-5xl leading-none">{c.title}</h3>
+                  <h3 className="font-display text-4xl leading-none md:text-5xl">{c.title}</h3>
                   <p className="mt-2 text-sm">{c.text}</p>
                   <p className="mt-4 text-sm font-bold uppercase tracking-wider">{c.price}</p>
                 </div>

@@ -60,7 +60,6 @@ export function FlavorsSection() {
             invalidateOnRefresh: true,
             onEnter: () => applyTheme(flavors[current].theme, 0.7),
             onEnterBack: () => applyTheme(flavors[current].theme, 0.7),
-            onLeave: () => restoreBaseTheme(0.9),
             onLeaveBack: () => restoreBaseTheme(0.9),
             onUpdate(self) {
               const i = gsap.utils.clamp(0, n - 1, Math.round(self.progress * total));
@@ -73,6 +72,17 @@ export function FlavorsSection() {
           },
         });
         stRef.current = tl.scrollTrigger ?? null;
+
+        // Hand the palette back only once the section has mostly scrolled
+        // away, so the last flavor never shows on the base colours.
+        const main = tl.scrollTrigger!;
+        ScrollTrigger.create({
+          start: () => main.end + window.innerHeight * 0.55,
+          end: "max",
+          invalidateOnRefresh: true,
+          onEnter: () => restoreBaseTheme(0.9),
+          onLeaveBack: () => applyTheme(flavors[current].theme, 0.7),
+        });
 
         tl.addLabel("f0", 0);
         for (let i = 1; i < n; i++) {
@@ -158,14 +168,14 @@ export function FlavorsSection() {
             inert={animated ? !isActive : undefined}
           >
             {/* Giant title */}
-            <div className="absolute inset-x-0 top-[42%] -translate-y-1/2 overflow-hidden text-center md:top-1/2" aria-hidden="true">
-              <p data-fp-title className="whitespace-nowrap font-display text-[24vw] leading-[0.85] md:text-[19vw]">
+            <div className="absolute inset-x-0 top-[31%] -translate-y-1/2 overflow-hidden text-center md:top-1/2" aria-hidden="true">
+              <p data-fp-title className="whitespace-nowrap font-display text-[21vw] leading-[0.85] md:text-[19vw]">
                 {f.short}
               </p>
             </div>
 
             {/* Can */}
-            <div data-fp-can className="absolute left-1/2 top-[42%] z-10 h-[42svh] w-[24svh] -translate-x-1/2 -translate-y-1/2 md:top-1/2 md:h-[64svh] md:w-[36svh] md:-translate-y-[46%]">
+            <div data-fp-can className="absolute left-1/2 top-[57%] z-10 h-[30svh] w-[17svh] -translate-x-1/2 -translate-y-1/2 md:top-1/2 md:h-[64svh] md:w-[36svh] md:-translate-y-[46%]">
               <CanArt flavor={f.id} className="h-full w-full drop-shadow-[0_30px_35px_rgba(0,0,0,0.35)]" label={`${f.name} can`} />
             </div>
 
@@ -175,7 +185,7 @@ export function FlavorsSection() {
               className="absolute inset-x-4 bottom-6 z-20 grid gap-4 md:inset-x-8 md:bottom-10 md:grid-cols-[minmax(0,26rem)_1fr_auto] md:items-end"
             >
               <div>
-                <h3 className="font-display text-5xl leading-none md:text-6xl">{f.name}</h3>
+                <h3 className="font-display text-4xl leading-none md:text-6xl">{f.name}</h3>
                 <p className="mt-2 text-base font-medium md:hidden">{f.tagline}</p>
                 <p className="mt-2 hidden text-lg font-medium md:block">{f.description}</p>
               </div>

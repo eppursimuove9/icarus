@@ -97,7 +97,7 @@ export function ShopView({ products, params = null }: { products: Product[]; par
     <div>
       <div className="relative z-30 border-y-2 border-current py-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="no-scrollbar -mx-4 flex gap-6 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="group" aria-label="Filter products">
+          <div className="no-scrollbar relative -mx-4 flex gap-6 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="group" aria-label="Filter products">
             <fieldset className="flex shrink-0 items-center gap-2">
               <legend className="sr-only">Flavor</legend>
               <span className="mr-1 text-xs font-bold uppercase tracking-[0.2em]" aria-hidden="true">Flavor</span>
@@ -171,7 +171,7 @@ export function ShopView({ products, params = null }: { products: Product[]; par
           <p className="mt-3">Try removing a filter.</p>
         </div>
       ) : (
-        <ul ref={grid} className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul ref={grid} className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
           {results.map((p) => (
             <li key={p.handle} className="flex">
               <ProductCard product={p} />
